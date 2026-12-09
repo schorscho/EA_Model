@@ -1,5 +1,17 @@
 # Design: EA overall information model, target vision
-Run: 2026-12-09-vision · Status: draft · Approved by: (pending)
+Run: 2026-12-09-vision · Status: approved · Approved by: Georg, 2026-12-09
+· Delta 1 (design answer to the modeler, 2026-12-09): pending re-approval, see below
+
+### Changes after approval
+
+| Delta | Sections | Change | Needs approval |
+|---|---|---|---|
+| 1a | D3, 4.1, A18 | LeanIX consumer copy of application service = Application subtype *Deployment*, read-only, fed from ServiceNow. Alternative (b) in D3 now rejects only Deployment as a **master**. No change to mastership, object types or flows. | no (clarification of the native representation) |
+| 1b | D12 (new), D8, 4.1, A19 | LeanIX holds risk, finding and third-party-engagement references as read-only fields on the affected fact sheets, not as fact sheets. The links `risk-affects-object`, `finding-raised-on-object` and `engagement-covers-vendor-service` get LeanIX as consumer and travel in `archer-to-leanix-criticality`. | **yes** (adds relationship consumers) |
+| 1c | D12, D8 | `control-mitigates-risk` gets Adonis as consumer and travels in `archer-to-adonis-grc`. | **yes** (adds a relationship consumer) |
+
+Mastership, the object and relationship types, the flow ids and the wave plan do not change.
+Flows stay in the same waves (W3); only their lists of carried relationships get longer.
 
 Input: Georg's partial draft v0.1 (core proposal, assumptions A1-A8, design principles
 1-8), passed in by the Lead. `context/` is empty, so every fact about how a tool is
@@ -101,6 +113,8 @@ depends on it.
 | A15 | Clarity's investment types *Application* and *Service* are not used to keep a second application or service inventory. | unverified (Q8) | W4 |
 | A16 | The organisation is subject to at least one regulation that requires an ICT asset/third-party register and criticality classification (DORA, NIS2, BAIT/ISO 27001 are candidates). | unverified (Q4) | W3 |
 | A17 | Clarity resources (people) are fed from HR/IAM today, not from ServiceNow. | unverified (Q3) | W4 |
+| A18 | The LeanIX Application subtype *Deployment* is enabled or can be enabled, and the LeanIX ServiceNow integration can map service instances to it (vendor docs say it maps "Application Services"). Delta 1a. | partly verified (vendor docs); local configuration unverified (Q3, Q10) | W1 |
+| A19 | LeanIX fact sheets Application, Business Context, Provider and Deployment can take read-only custom fields for external GRC references. Adonis can relate a control to a risk between its Control Pool and Risk Pool. Delta 1b, 1c. | unverified (Q3) | W3 |
 
 ## 4. Research
 
@@ -119,8 +133,19 @@ What each tool natively supports, with what this design takes from it.
 - Initiatives: LeanIX "is not a project management tool". Keep Initiatives aggregated
   (two to three levels: Program, Project, Epic, Idea) and synchronized with the PPM tool,
   which holds the detail. [Initiative modeling guidelines](https://docs-eam.leanix.net/docs/initiative-modeling-guidelines)
+- Deployments (Delta 1a): LeanIX describes them as "technical instances of an application
+  in different environments", linked to their parent business application (they do not
+  exist on their own and have no direct relation to capabilities or business contexts).
+  LeanIX "strongly recommend[s] automating the creation and management of deployment fact
+  sheets" from a CMDB and names the ServiceNow integration, which maps "Application
+  Services". [Deployment and Microservice Modeling Guidelines](https://docs-eam.leanix.net/docs/deployment-and-microservice-modeling-guidelines)
+- Risk (Delta 1b): SAP LeanIX Technology Risk and Compliance adds no risk or compliance
+  fact sheet type. Risk is assessed through IT Component attributes, relations and reports.
+  [Technology Risk and Compliance](https://docs-eam.leanix.net/docs/deep-dive-technology-risk-management)
 - Taken: LeanIX is master for logical architecture objects; Initiative in LeanIX is a
-  consumer copy of Clarity's investments (D4).
+  consumer copy of Clarity's investments (D4). Deployment is the read-only consumer copy of
+  the application service (D3). GRC objects appear in LeanIX as reference fields, not
+  fact sheets (D12).
 
 ### 4.2 LeanIX and ServiceNow integration
 
@@ -264,8 +289,19 @@ creates loops.
 - Alternatives considered: (a) ServiceNow masters business applications and LeanIX
   imports them. Rejected: it goes against vendor guidance (4.2), and the application
   lifecycle (plan, phase-in, retire) starts before anything exists in the CMDB.
-  (b) Map LeanIX Deployment subtype to application service. Rejected for now: it would
-  create a second master for service instances. Revisit if LeanIX Deployments are used (Q3).
+  (b) Make LeanIX Deployments the **master** of application services (architects create
+  them in LeanIX). Rejected: it would create a second master for service instances.
+- **LeanIX consumer copy of the application service (Delta 1a, clarification).** In LeanIX
+  the application service is an Application fact sheet of subtype *Deployment*, created and
+  updated only by `servicenow-cmdb-to-leanix-technology`, read-only in LeanIX, global id
+  (ServiceNow sys_id) as external id. `application-consumes-application-service` is the
+  Deployment's parent relation to its business Application (consumer copy). This is the
+  vendor-recommended pattern (4.1). Per LeanIX guidance, IT components may be linked to the
+  Deployment. The consumer copy of `application-uses-technology-product` may therefore sit on
+  the Deployment and roll up to the Application; the integration file decides (run 2).
+  If the Deployment subtype cannot be enabled (A18), the fallback is a read-only multi-value
+  field on the Application with the service instance ids. That changes only the native
+  representation, not the model.
 
 ### D4 Object types and mastership
 
@@ -379,8 +415,8 @@ Id = file name in `model/integrations/`. All `status: new` until context says ot
 | `adonis-to-servicenow-cmdb-processes` | adonis → servicenow-cmdb | business-process | push | W2 |
 | `leanix-to-archer-architecture` | leanix → archer | application, interface, data-object, business-capability; application-owned-by-org-unit, interface-connects-applications | push | W3 |
 | `adonis-to-archer-processes` | adonis → archer | business-process, process-role; control-embedded-in-process, process-uses-application | push | W3 |
-| `archer-to-leanix-criticality` | archer → leanix | E1, E2; risk, finding, third-party-engagement (references) | push | W3 |
-| `archer-to-adonis-grc` | archer → adonis | risk, control, policy; E2 | push | W3 |
+| `archer-to-leanix-criticality` | archer → leanix | E1, E2; risk, finding, third-party-engagement (references, D12); risk-affects-object, finding-raised-on-object, engagement-covers-vendor-service (Delta 1b) | push | W3 |
+| `archer-to-adonis-grc` | archer → adonis | risk, control, policy; control-mitigates-risk (Delta 1c); E2 | push | W3 |
 | `servicenow-to-archer-operations` | servicenow → archer | organizational-unit, person, vendor, location, business-service, technology-service, incident; incident-affects-service | push | W3 |
 | `servicenow-cmdb-to-archer-services` | servicenow-cmdb → archer | application-service, infrastructure-ci, technology-product; application-consumes-application-service, application-service-depends-on-ci | push | W3 |
 | `clarity-to-leanix-initiatives` | clarity → leanix | strategic-objective, portfolio, demand, initiative; initiative-contributes-to-objective, initiative-in-portfolio | push | W4 |
@@ -426,6 +462,33 @@ technology lives in LeanIX as part of the initiative's architecture. These are L
 relations scoped to the initiative, not instances of `application-uses-technology-product`.
 Once the application service exists in ServiceNow, the derived relationship takes over.
 This keeps one master per relationship type.
+
+### D12 GRC references in consumer tools
+
+Delta 1b, 1c. Pending re-approval.
+
+- **LeanIX (risk, finding, third-party engagement).** LeanIX v4 has no fact sheet type
+  for them (4.1). Creating custom fact sheet types would fight the meta model and invite
+  editing outside the master. So LeanIX holds them as **read-only reference fields on the
+  fact sheet of the affected object**: Application, Business Context (process), Provider
+  (vendor) and Deployment (application service). Each reference is the Archer global id
+  plus the few attributes LeanIX needs for its reports (e.g. name, residual rating, status),
+  per D1.6. A reference only makes sense together with the object it is about. So the link
+  travels with it: `risk-affects-object`, `finding-raised-on-object` and
+  `engagement-covers-vendor-service` have LeanIX as consumer and are carried by
+  `archer-to-leanix-criticality`. In LeanIX the link is the placement of the reference on
+  the fact sheet. It is not a separate relation. Field names are to be confirmed (Q3, A19).
+  Alternatives considered: (a) custom Risk fact sheet type. Rejected (fights the meta
+  model, second editing surface). (b) Only a deep link to Archer, without ids. Rejected
+  (not key-based, R5).
+- **Adonis (control mitigates risk).** Adonis already consumes risks and controls into its
+  Risk and Control Pools (D10). Process owners need to see which control covers which risk
+  when they place controls (`control-embedded-in-process`). So `control-mitigates-risk`
+  has Adonis as consumer, read-only, carried by `archer-to-adonis-grc`. Native: relation
+  between Control Pool and Risk Pool objects (unverified, A19).
+- Not changed: masters of all these objects and relationships stay Archer. No new flow and
+  no wave change. `risk-affects-object` does not go to Adonis. Where a risk sits in a
+  process is not part of this model.
 
 ## 6. Wave plan
 
