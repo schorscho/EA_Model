@@ -25,7 +25,8 @@ ask whether to resume it or start a new one.
 ## 1. Set up the run
 
 1. Derive a run id: `YYYY-MM-DD-<short-slug>` from today's date and the task.
-2. Create the branch `ea-run/<run-id>` from the latest `main`.
+2. Create the branch `ea-run/<run-id>` from the latest `main`. If the environment
+   prescribes a branch for this session (Claude Code on the web does), use that one instead.
 3. Write `.team/status.md`:
 
    ```markdown
@@ -35,6 +36,20 @@ ask whether to resume it or start a new one.
    ```
 
 ## 2. Start the team
+
+First pick the mode. Both use the same agents, protocol and files.
+
+| Mode | When | How messages travel |
+|---|---|---|
+| **Team mode** | Interactive CLI or desktop session with agent teams on (`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`, set in `.claude/settings.json`), where the Agent tool takes a `name` and agents get `SendMessage` | Agents message each other directly |
+| **Relay mode** | Everywhere else, including **Claude Code on the web**, scheduled runs and `-p` sessions | Each agent ends its turn with its outgoing message(s); you deliver them |
+
+If unsure, use relay mode. It always works.
+
+In both modes, append every message to `.team/messages.md` (sender, receiver,
+time, the message as sent). It is the run's memory across turns and sessions.
+
+### Team mode
 
 Spawn three teammates **by name**, using the project agent types:
 
@@ -49,23 +64,48 @@ Give each the same spawn prompt:
 ```text
 Run: <run-id>
 Task: <task>
-Your teammates: architect, modeler, reviewer. The Lead is me.
+Mode: team. Your teammates: architect, modeler, reviewer. The Lead is me.
 Follow docs/protocol.md exactly. Durable state lives in files; messages only point to them.
 ```
 
 Plus, for the architect only: `Start now: produce .team/design.md and send PLAN READY to the Lead.`
 The modeler and reviewer wait for their first message.
 
-If agent teams are enabled (`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`, set in
-`.claude/settings.json`) and the session is interactive, these are teammates.
-Otherwise they run as named subagents, which can still message each other by name.
-The protocol is the same either way.
+### Relay mode
+
+You are the post office. For every message to deliver:
+
+1. Start a **fresh** subagent of the receiver's agent type (`ea-architect`,
+   `ea-modeler` or `ea-reviewer`) with this prompt:
+
+   ```text
+   Run: <run-id>
+   Task: <task>
+   Mode: relay. You handle exactly one incoming message, do the work it calls for,
+   and end your turn with your outgoing message(s) as described in docs/protocol.md.
+   Read .team/status.md and .team/messages.md first for where the run stands.
+   Incoming message (from <sender>):
+   <the message, verbatim>
+   ```
+
+   The first call of a run goes to the architect with the incoming message
+   `START` and the instruction to produce `.team/design.md`.
+2. Take the `message` blocks from the subagent's final answer. Check each one
+   against the topology in `docs/protocol.md`. Answer a malformed or misrouted one
+   with `PROTOCOL ERROR` by starting the sender again.
+3. Log them in `.team/messages.md`, update `.team/status.md`, and deliver each:
+   to another agent by going back to step 1, to you by acting on it (sections 3 to 6).
+4. Run one agent at a time. Never start two agents that write the same files at once.
+
+When the run has to wait for Georg (approval, domain question, escalation), end
+your turn after asking. When Georg answers, possibly in a new session, read
+`.team/status.md` and `.team/messages.md` and carry on from there.
 
 ## 3. Approval gate (`PLAN READY`)
 
 When the architect sends `PLAN READY`:
 
-1. Commit `.team/design.md` and `.team/status.md` on the run branch.
+1. Commit `.team/design.md`, `.team/status.md` and `.team/messages.md` on the run branch.
 2. Show Georg a short summary: vision in two lines, the mastership decisions, the
    waves, the open questions. Point to the file.
 3. Ask Georg to approve or reject. **Never approve on Georg's behalf**, and never
@@ -114,10 +154,10 @@ see phase changes. Step in only if:
 
 1. Update `.team/status.md` (`Phase: done`).
 2. Commit everything on `ea-run/<run-id>` with a message summarizing the run.
-3. Push and open a pull request to `main`. In the body: the task, the design
+3. Push the run branch and open a pull request to `main`. In the body: the task, the design
    summary, files changed, review cycles used, minor findings left open, and
    domain questions answered.
-4. Ask the teammates to shut down.
+4. In team mode, ask the teammates to shut down.
 5. Tell Georg the PR is ready for review, with the link.
 
 ## Rules

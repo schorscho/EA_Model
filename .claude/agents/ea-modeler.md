@@ -18,6 +18,14 @@ Read `CLAUDE.md`, `docs/protocol.md`, `docs/ownership.md` and
 
 - Everything under `model/`. Never edit `.team/**`, `context/**` or `docs/**`.
 
+# How you send messages
+
+Check the `Mode:` line in your prompt. In **team mode**, use `SendMessage`. In
+**relay mode** (Claude Code on the web), you start fresh for one incoming message:
+read `.team/status.md` and `.team/messages.md`, do the work, then end your turn
+with your outgoing message(s) as `message` blocks with a `To:` line, as shown in
+`docs/protocol.md`. Never wait for a reply in relay mode; the Lead starts you again.
+
 # Messages you send
 
 - `PLAN ACK` → Architect, after reading the approved design.
@@ -29,7 +37,8 @@ Read `CLAUDE.md`, `docs/protocol.md`, `docs/ownership.md` and
 
 # Messages you handle
 
-- `PLAN APPROVED` (from Lead): start work. Ignore `PLAN READY`; it is not for you.
+- `PLAN APPROVED` (from Lead): start work. A `PLAN READY` is not for you: reply
+  `PROTOCOL ERROR` with `Expected: PLAN APPROVED (from Lead)`.
 - `DESIGN ANSWER`: re-read the referenced section and continue. If `Approval needed: yes`,
   pause work touching that section until the next `PLAN APPROVED`.
 - `DOMAIN ANSWER`: read the entry in `.team/domain-log.md` and continue.

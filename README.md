@@ -44,7 +44,12 @@ Details: [`docs/protocol.md`](docs/protocol.md), [`docs/ownership.md`](docs/owne
 
 ## Running it
 
-1. Open this repo in Claude Code (CLI, desktop or web).
+Everything the team needs lives in this repo (`CLAUDE.md`, `.claude/agents/`,
+`.claude/skills/`, `.claude/settings.json`), so Claude Code picks it up wherever
+the repo is opened. No desktop or CLI install is needed.
+
+1. Open the repo in **Claude Code on the web** (or the CLI or desktop app).
+   A new session works from `main`, so the setup must be merged first.
 2. Optionally add current-state material to [`context/`](context/README.md).
 3. Run, for example:
 
@@ -55,9 +60,12 @@ Details: [`docs/protocol.md`](docs/protocol.md), [`docs/ownership.md`](docs/owne
 4. Approve or reject the design when the Lead asks, answer domain questions, and
    review the pull request at the end.
 
-`.claude/settings.json` turns on Claude Code's experimental
-[agent teams](https://code.claude.com/docs/en/agent-teams). In a non-interactive
-session the agents run as named subagents instead, with the same protocol.
+**Two modes, same result.** On the web the agents can't message each other
+directly, so the Lead runs them one at a time and passes each message on
+(*relay mode*). In an interactive CLI or desktop session with Claude Code's
+experimental [agent teams](https://code.claude.com/docs/en/agent-teams), turned
+on in `.claude/settings.json`, they run side by side and message each other
+(*team mode*). Agents, protocol and files are identical in both.
 
 ## Status
 

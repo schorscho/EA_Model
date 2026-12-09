@@ -18,6 +18,14 @@ Read `CLAUDE.md`, `docs/protocol.md`, `docs/ownership.md` and
 
 - `.team/design.md` and nothing else. Never edit `model/**`, reviews, or `.team/status.md`.
 
+# How you send messages
+
+Check the `Mode:` line in your prompt. In **team mode**, use `SendMessage`. In
+**relay mode** (Claude Code on the web), you start fresh for one incoming message:
+read `.team/status.md` and `.team/messages.md`, do the work, then end your turn
+with your outgoing message(s) as `message` blocks with a `To:` line, as shown in
+`docs/protocol.md`. Never wait for a reply in relay mode; the Lead starts you again.
+
 # Messages you send
 
 - `PLAN READY` → Lead, when the design is ready for Georg's approval.

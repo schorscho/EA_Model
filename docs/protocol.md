@@ -24,6 +24,27 @@ Run: <run-id>
 - A message that does not start with a known type is a protocol error. The receiver
   replies `PROTOCOL ERROR` to the sender and does nothing else.
 
+### Sending a message
+
+- **Team mode**: send it with `SendMessage` to the receiver's name
+  (`architect`, `modeler`, `reviewer`, or the Lead).
+- **Relay mode** (Claude Code on the web and other sessions without `SendMessage`):
+  end your turn with each outgoing message in its own fenced block tagged `message`,
+  with a `To:` line first. The Lead delivers it. Example:
+
+  ````text
+  ```message
+  To: reviewer
+  REVIEW REQUEST
+  Run: 2026-12-09-vision
+  Files: model/objects/application.md, model/mastership/matrix.md
+  Design steps covered: S1, S2
+  ```
+  ````
+
+  In relay mode every agent starts fresh, handles one incoming message and stops.
+  It knows the run only from files, which is why files hold all state.
+
 ## Message types
 
 | Type | From → To | Meaning | Required keys |

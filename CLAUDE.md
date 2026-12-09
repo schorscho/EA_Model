@@ -30,7 +30,7 @@ The work is done by an agent team. Start a run with `/ea-team <task>`.
 ```text
 .claude/agents/     ea-architect, ea-modeler, ea-reviewer
 .claude/skills/     ea-team (the Lead's playbook)
-.team/              run state: design.md, status.md, domain-log.md, reviews/, escalations/
+.team/              run state: design.md, status.md, messages.md, domain-log.md, reviews/, escalations/
 model/              the information model (target state + waves)
 context/            current-state input from humans
 docs/               protocol, ownership, conventions

@@ -11,6 +11,7 @@ If you need a change in a file you don't own, send a message to its owner.
 | `model/**` | Modeler | all | The information model itself (see `docs/model-conventions.md`) |
 | `.team/reviews/<run-id>/review-N.md` | Reviewer | all | Findings and verdict for cycle N |
 | `.team/status.md` | Lead | all | Current run, phase, last message, open escalations |
+| `.team/messages.md` | Lead | all | Log of every protocol message in the run |
 | `.team/domain-log.md` | Lead | all | Questions to humans and tool owners, with their answers |
 | `.team/escalations/escalation-N.md` | Lead | Georg | Escalations needing a human decision |
 | `context/**` | Humans (via PR) | all agents | Current-state material: exports, tool docs, owner notes |
