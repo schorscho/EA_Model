@@ -26,7 +26,7 @@ the infrastructure (D3, D4).
 
 | Consumer | Field that holds the global id |
 |---|---|
-| leanix | to be confirmed, Q10 (A9) |
+| leanix | external id on the *Deployment* fact sheet (D3, Delta 1a); field name to be confirmed, Q10 (A9, A18) |
 | archer | to be confirmed, Q3 (A14) |
 
 ## Key attributes
@@ -51,7 +51,7 @@ replaces the planned technology held in LeanIX (D11).
 | Tool | Native concept | Notes |
 |---|---|---|
 | servicenow-cmdb (master) | CSDM service instance, table `cmdb_ci_service_auto` | 4.3; CSDM adoption level unverified, see A2. |
-| leanix | Open: design.md does not name the LeanIX concept. It is not the Application subtype *Deployment* (D3 alternative b is rejected). | Raised as a design question in this run; unverified, see A12. |
+| leanix | Application fact sheet of subtype *Deployment*, read-only consumer copy | D3 (Delta 1a), 4.1. Created and updated only by `servicenow-cmdb-to-leanix-technology` (planned, run 2); global id as external id. D3 alternative (b) rejects Deployment only as a **master**. Subtype enablement unverified, see A18; fallback if it cannot be enabled: read-only multi-value field on the Application with the service instance ids (D3). |
 | archer | IT asset / BIA dependency record | 4.4; record type unverified, see A14. |
 
 ## Relationships

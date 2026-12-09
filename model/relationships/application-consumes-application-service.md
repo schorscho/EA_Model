@@ -32,5 +32,5 @@ Integration files planned (run 2). See the relationship table in
 | Tool | Native concept | Notes |
 |---|---|---|
 | servicenow-cmdb (master) | CSDM relationship "business application *Consumes* application service" between `cmdb_ci_business_app` and `cmdb_ci_service_auto` (`cmdb_rel_ci`) | 4.3; unverified, see A2. |
-| leanix | Open: depends on the LeanIX representation of application-service, which design.md does not name | Raised as a design question in this run; unverified, see A12. |
+| leanix | Parent relation of the *Deployment* fact sheet (application-service consumer copy) to its business Application fact sheet; read-only | D3 (Delta 1a), 4.1. Written only by `servicenow-cmdb-to-leanix-technology` (planned, run 2). Unverified, see A18; under the D3 fallback the link is implied by the multi-value field on the Application. |
 | archer | Link between the application record and the IT asset / BIA dependency record | Unverified, see A14. |

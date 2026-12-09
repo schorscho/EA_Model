@@ -67,7 +67,7 @@ in LeanIX as part of the initiative's architecture (D11).
 
 | Tool | Native concept | Notes |
 |---|---|---|
-| leanix (master) | Application fact sheet | Meta model v4 (4.1). Subtypes *Deployment* and *Microservice* are optional and not used for this object (D3 alternative b); unverified, see A12. |
+| leanix (master) | Application fact sheet | Meta model v4 (4.1). Subtypes *Deployment* and *Microservice* are optional and not used for this object. *Deployment* holds the read-only consumer copy of [application-service](application-service.md), linked by parent relation (D3, Delta 1a); unverified, see A12, A18. |
 | servicenow-cmdb | CSDM business application, table `cmdb_ci_business_app` | Design and Planning domain (4.3). Consumer copy created by the LeanIX connector (4.2); unverified, see A2, A9. |
 | adonis | IT system object in the IT System Model | Becomes a consumer pool, no creation in Adonis (D10); unverified, see A5, A13. |
 | archer | Application record (core record) | Unverified, see A14. |

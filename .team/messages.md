@@ -91,3 +91,5 @@ Open questions: 13 (blocking: 0)
 Delta 1 only, see "Changes after approval" table at the top of design.md: 1a clarification (no approval needed), 1b/1c add relationship consumers (LeanIX for 3 Archer links, Adonis for control-mitigates-risk) in existing W3 flows.
 No change to mastership, object/relationship types, flow ids or waves. New assumptions A18, A19.
 ```
+
+Lead note 17:24 UTC: modeler applied Delta 1a (application-service.md, application-consumes-application-service.md, application.md), sent no message. Delta 1b/1c paused; REVIEW REQUEST (msg 6) held until Georg decides on Delta 1.
