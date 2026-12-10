@@ -1,0 +1,25 @@
+name: Diagrams up to date
+
+# Fails a pull request when diagrams/ does not match the model files.
+# Fix: run `python3 tools/generate_diagrams.py` and commit diagrams/.
+
+on:
+  pull_request:
+    paths: ["model/**", "diagrams/**", "tools/generate_diagrams.py", ".github/workflows/diagrams.yml"]
+  push:
+    branches: [main]
+    paths: ["model/**", "diagrams/**", "tools/generate_diagrams.py", ".github/workflows/diagrams.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - run: python3 tools/generate_diagrams.py --check

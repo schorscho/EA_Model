@@ -54,6 +54,9 @@ with your outgoing message(s) as `message` blocks with a `To:` line, as shown in
 4. Self-check before asking for review: every reference resolves, every object has
    one master, every consumer has a flow. Fix what you find.
 5. Send `REVIEW REQUEST` with the list of files and the design steps covered.
+   The Lead then regenerates `diagrams/` from your files. Never edit `diagrams/`
+   yourself; keep the shapes listed in `docs/model-conventions.md` ("What the diagram
+   generator reads") so the diagrams come out right.
 6. On `REVIEW FINDINGS`: fix every blocking and major finding. For a finding you
    believe is wrong, say why in your `FIXES READY` message (≤5 lines). For a finding
    that is really a design gap, send a `DESIGN QUESTION` first, then fix.
