@@ -1,6 +1,7 @@
 # Design: EA overall information model, target vision
 Run: 2026-12-09-vision · Status: approved · Approved by: Georg, 2026-12-09
 · Delta 1 (design answer to the modeler, 2026-12-09): approved (1b, 1c) · Approved by: Georg, 2026-12-10, see below
+· Delta 2 (design answer to the modeler, 2026-12-10): representation only, no approval needed, see below
 
 ### Changes after approval
 
@@ -9,6 +10,8 @@ Run: 2026-12-09-vision · Status: approved · Approved by: Georg, 2026-12-09
 | 1a | D3, 4.1, A18 | LeanIX consumer copy of application service = Application subtype *Deployment*, read-only, fed from ServiceNow. Alternative (b) in D3 now rejects only Deployment as a **master**. No change to mastership, object types or flows. | no (clarification of the native representation) |
 | 1b | D12 (new), D8, 4.1, A19 | LeanIX holds risk, finding and third-party-engagement references as read-only fields on the affected fact sheets, not as fact sheets. The links `risk-affects-object`, `finding-raised-on-object` and `engagement-covers-vendor-service` get LeanIX as consumer and travel in `archer-to-leanix-criticality`. | **yes** (adds relationship consumers) |
 | 1c | D12, D8 | `control-mitigates-risk` gets Adonis as consumer and travels in `archer-to-adonis-grc`. | **yes** (adds a relationship consumer) |
+| 2a | D12, A19, 4.1 | LeanIX GRC references (answer to modeler, review-1 F1, 2026-12-10): per affected fact sheet and per GRC object type, one read-only String field with the Archer ids (as Markdown links to Archer) plus a few read-only aggregate fields (Single Select / Integer). Per-record details stay in Archer. Same pattern for risk, finding and third-party engagement. | no (native representation only) |
+| 2b | 4.5, D12, A20, Q14 | Adonis capability concept (answer to modeler, review-1 F2, 2026-12-10): ADONIS has no standard capability model type. The consumer copy of business-capability is a configured object class in a consumer pool (A20, unverified). Fallback without library change: a reference attribute on the process holding LeanIX capability ids. Mastership of `process-realizes-capability` stays in Adonis in both cases. New open question Q14. | no (native representation, new assumption and open question) |
 
 Mastership, the object and relationship types, the flow ids and the wave plan do not change.
 Flows stay in the same waves (W3); only their lists of carried relationships get longer.
@@ -114,7 +117,8 @@ depends on it.
 | A16 | The organisation is subject to at least one regulation that requires an ICT asset/third-party register and criticality classification (DORA, NIS2, BAIT/ISO 27001 are candidates). | unverified (Q4) | W3 |
 | A17 | Clarity resources (people) are fed from HR/IAM today, not from ServiceNow. | unverified (Q3) | W4 |
 | A18 | The LeanIX Application subtype *Deployment* is enabled or can be enabled, and the LeanIX ServiceNow integration can map service instances to it (vendor docs say it maps "Application Services"). Delta 1a. | partly verified (vendor docs); local configuration unverified (Q3, Q10) | W1 |
-| A19 | LeanIX fact sheets Application, Business Context, Provider and Deployment can take read-only custom fields for external GRC references. Adonis can relate a control to a risk between its Control Pool and Risk Pool. Delta 1b, 1c. | unverified (Q3) | W3 |
+| A19 | LeanIX fact sheets Application, Business Context, Provider and Deployment can take read-only custom fields for external GRC references: per GRC object type one String field with the Archer ids and a few Single Select / Integer aggregate fields (D12). Custom fields are scalar or select only; there is no repeating field type, and External Id is not available for custom fields. Adonis can relate a control to a risk between its Control Pool and Risk Pool. Delta 1b, 1c, 2a. | field types and read-only option verified (vendor docs, 4.1); local configuration unverified (Q3) | W3 |
+| A20 | The Adonis library can be configured with an object class for business capabilities (consumer copy, e.g. in a dedicated capability pool) that a process can be related to. ADONIS has no standard capability model type (4.5). If the library cannot be changed, the fallback is a reference attribute on the process that holds LeanIX capability ids (D12). Delta 2b. | standard library verified (vendor docs, 4.5); local configurability unverified (Q14) | W2 |
 
 ## 4. Research
 
@@ -142,6 +146,10 @@ What each tool natively supports, with what this design takes from it.
 - Risk (Delta 1b): SAP LeanIX Technology Risk and Compliance adds no risk or compliance
   fact sheet type. Risk is assessed through IT Component attributes, relations and reports.
   [Technology Risk and Compliance](https://docs-eam.leanix.net/docs/deep-dive-technology-risk-management)
+- Custom fields (Delta 2a): field types are String (Markdown links allowed), Integer, Double,
+  Single Select and Multiple Select. Base Field and External Id are built-in only, not
+  available for custom fields. There is no repeating or table field type. Fields can be
+  set to "Is read-only". [Fact Sheet Fields](https://docs-eam.leanix.net/docs/fact-sheet-fields)
 - Taken: LeanIX is master for logical architecture objects; Initiative in LeanIX is a
   consumer copy of Clarity's investments (D4). Deployment is the read-only consumer copy of
   the application service (D3). GRC objects appear in LeanIX as reference fields, not
@@ -214,9 +222,16 @@ What each tool natively supports, with what this design takes from it.
   an EA repository. Each asset has a designated primary source with editing rights.
   It is released for ADOIT only; other EA tools need an open REST API.
   [ADONIS Connect for EA](https://knowledge.boc-group.com/en/module/adonis-connect-for-enterprise-architecture/)
+- Capabilities (Delta 2b): the standard ADONIS BPMS application library has no capability
+  model type or class. The Product Model holds products and their components; the
+  Cross-Domain Model is a free-form model over existing object types and adds no new class.
+  [Adonis model types](https://docs.boc-group.com/adonis/en/docs/user_manual/mty-000000/).
+  Capability maps are an ADOIT concept in BOC's portfolio.
+  [ADOIT capability based planning](https://docs.boc-group.com/adoit/en/solution-guides/capability-based-planning/)
 - Taken: Adonis is master for processes and process roles. Its IT System Model and
   Risk/Control Pools become consumer pools fed from LeanIX and Archer (D4). The BOC
   pattern of one primary source per asset with editing rights only there matches D2.
+  Business capabilities need a configured class (A20) or the attribute fallback (D12).
 
 ### 4.6 Clarity PPM
 
@@ -472,8 +487,7 @@ Delta 1b, 1c. Approved by Georg, 2026-12-10.
   editing outside the master. So LeanIX holds them as **read-only reference fields on the
   fact sheet of the affected object**: Application, Business Context (process), Provider
   (vendor) and Deployment (application service). Each reference is the Archer global id
-  plus the few attributes LeanIX needs for its reports (e.g. name, residual rating, status),
-  per D1.6. A reference only makes sense together with the object it is about. So the link
+  plus the few attributes LeanIX needs for its reports, per D1.6. A reference only makes sense together with the object it is about. So the link
   travels with it: `risk-affects-object`, `finding-raised-on-object` and
   `engagement-covers-vendor-service` have LeanIX as consumer and are carried by
   `archer-to-leanix-criticality`. In LeanIX the link is the placement of the reference on
@@ -481,11 +495,46 @@ Delta 1b, 1c. Approved by Georg, 2026-12-10.
   Alternatives considered: (a) custom Risk fact sheet type. Rejected (fights the meta
   model, second editing surface). (b) Only a deep link to Archer, without ids. Rejected
   (not key-based, R5).
+- **LeanIX field pattern (Delta 2a).** LeanIX custom fields are scalar or select only (4.1),
+  so "id plus a few attributes" is aggregated per fact sheet, not stored per record. For
+  each GRC object type that applies to a fact sheet type, `archer-to-leanix-criticality`
+  writes, all fields read-only:
+  - one **String** field with the Archer ids of all linked records, as a delimited list of
+    Markdown links to the Archer record (key-based, R5; the link is a convenience);
+  - a few **aggregate** fields: risk: highest residual rating (Single Select, Archer scale)
+    and count of open risks (Integer); finding: count of open findings (Integer) and highest
+    open severity (Single Select); third-party engagement: count of active engagements
+    (Integer). The integration file may add at most one more aggregate per type if a report
+    needs it, and must name it.
+  Per-record details (name, owner, status, dates, ratings per record) stay in Archer. The
+  placement of the id on the fact sheet is the consumer copy of the link. Fields sit on the
+  fact sheet that holds the consumer copy of the "to" object of the link (e.g. engagement
+  fields on Provider, Application, and on the fact sheet that holds business service as
+  named in `business-service.md`); this does not change any consumer list. Multiple Select is
+  not used for ids (its values are a fixed list). Field names stay to be confirmed (Q3).
 - **Adonis (control mitigates risk).** Adonis already consumes risks and controls into its
   Risk and Control Pools (D10). Process owners need to see which control covers which risk
   when they place controls (`control-embedded-in-process`). So `control-mitigates-risk`
   has Adonis as consumer, read-only, carried by `archer-to-adonis-grc`. Native: relation
   between Control Pool and Risk Pool objects (unverified, A19).
+- **Adonis (business capability and process realizes capability, Delta 2b).** Not a GRC
+  reference, but the same consumer-reference question, so it is answered here. ADONIS has no
+  standard capability class (4.5). Product Model is rejected (a product is not a capability,
+  and it would collide with CSDM 5 digital products, Q7). Cross-Domain Model is rejected (it
+  adds no class). Decision:
+  - **Primary:** a configured object class "business capability" in a consumer pool, created
+    and updated only by `leanix-to-adonis-applications`, read-only, LeanIX id as external key
+    (A20). `process-realizes-capability` is a relation from the process (Process Landscape or
+    process object) to that class, maintained by the process owner in Adonis.
+  - **Fallback** (library cannot be changed, Q14): the consumer copy of business-capability
+    is a read-only value list of LeanIX capability ids and names, fed by the same flow, and
+    `process-realizes-capability` is a multi-value reference attribute on the process that the
+    process owner fills from that list.
+  - In both cases the process owner edits the link in Adonis, so **mastership of
+    `process-realizes-capability` stays with Adonis** and `adonis-to-leanix-processes` still
+    carries it. Only if neither option is possible would the link move to LeanIX (EA maps
+    processes to capabilities). That would be a mastership change and needs a new PLAN READY;
+    it is not the decision now.
 - Not changed: masters of all these objects and relationships stay Archer. No new flow and
   no wave change. `risk-affects-object` does not go to Adonis. Where a risk sits in a
   process is not part of this model.
@@ -556,3 +605,4 @@ None blocks the vision. "Blocks" names the wave whose detailed design needs the 
 | Q11 | Is there an integration platform (iPaaS/ESB) that should carry the custom flows (A11)? | Georg, integration team | W2 |
 | Q12 | Where do ICT contracts live today: ServiceNow contract management, ERP or Archer? D4 puts contract metadata in Archer third-party engagement. | Archer owner, procurement | W3 |
 | Q13 | Freeze periods (budget cycle, year-end, audit) that limit when waves can cut over. | Georg | all |
+| Q14 | Adonis: is the application library customised, and can a "business capability" class (consumer pool) with a relation from processes be added (A20)? If not, is a multi-value reference attribute on processes acceptable (D12 fallback)? If neither, `process-realizes-capability` would have to move to LeanIX (needs re-approval). | Adonis owner | W2 |

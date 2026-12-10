@@ -50,11 +50,14 @@ this wave needs a custom integration, and its detailed design changes.
   fields read-only in ServiceNow and in LeanIX respectively.
 - Contract: retire manual maintenance last.
 - Fallback: switch the connector off. The ServiceNow records stay as they are, and ITSM
-  keeps working on them.
+  keeps working on them. If this happens after the migrate step, re-open write rights on
+  the fed fields in ServiceNow CMDB and in LeanIX respectively, and resume manual
+  maintenance there until the connector is back.
 
 ## Disruption assessment
 
 **Highest of all waves.** ITSM incidents and changes reference business applications.
 Contained by key matching before the first sync, Additive mode, a parallel run, and
-switching write rights only after reconciliation. Depends on A1, A2, A9, A10, A12 and
+switching write rights only after reconciliation. Depends on A1, A2, A9, A10, A12, A18
+(LeanIX Deployment subtype for application services, D3) and
 on tool owner sign-off (Q5). Respect freeze periods (Q13).

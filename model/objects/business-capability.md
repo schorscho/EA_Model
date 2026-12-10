@@ -49,7 +49,7 @@ capability keeps its id and gets a retired status.
 |---|---|---|
 | leanix (master) | Business Capability fact sheet | Meta model v4 (4.1); unverified, see A1, A12. |
 | servicenow-cmdb | CSDM business capability, table `cmdb_ci_business_capability` | Design and Planning domain, up to six levels (4.3). Consumer copy from the LeanIX connector (4.2); unverified, see A2, A9. |
-| adonis | To be confirmed: the model types listed in 4.5 have no dedicated capability model | Unverified, see A5, A13, Q3. |
+| adonis | **Open** (design question on D4/D5/4.5 pending, review-1 F2): the model types listed in 4.5 have no dedicated capability model type or class, and no assumption yet covers which Adonis concept holds the consumer copy | No assumption in design section 3 covers it yet; Q3. Load-bearing for W2. |
 | clarity | To be confirmed (custom attribute or object) | Unverified, see A6, Q3. |
 | archer | To be confirmed | Unverified, see A14, Q3. |
 

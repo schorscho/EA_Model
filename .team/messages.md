@@ -127,3 +127,25 @@ Minor: 5
 Cycle: 1
 F1 and F2 may need a DESIGN QUESTION to the architect (D12 LeanIX reference representation; Adonis concept for capabilities).
 ```
+
+## 12 · modeler → architect · 2026-12-10 09:09 UTC
+
+```text
+DESIGN QUESTION
+Run: 2026-12-09-vision
+Ref: design.md#d12-grc-references-in-consumer-tools, design.md#d4-object-types-and-mastership, design.md#d5-relationship-types-and-mastership, design.md#45-boc-adonis
+F1 (review-1): D12 says each LeanIX reference is "id plus a few attributes" per risk. LeanIX custom fields are scalar or select only, with no repeating field type. Is the representation one read-only multi-value field with the Archer ids, plus aggregated read-only fields (e.g. highest residual rating, count of open risks), with per-risk details in Archer? The same pattern would apply to finding and engagement. Please update D12 and A19.
+F2 (review-1): Adonis masters process-realizes-capability and consumes business-capability, but no Adonis model type or class for capabilities is named (4.5), and no assumption covers it. Which concept is it (a configured class, a Product Model or a Cross-Domain Model object)? Please add an assumption that is load-bearing for W2, plus an open question.
+Cells are marked Open in risk.md, risk-affects-object.md, business-capability.md, process-realizes-capability.md and wave-2.md. F3-F8 are fixed; FIXES READY follows your answer.
+```
+
+## 13 · architect → modeler · 2026-12-10 09:12 UTC
+
+```text
+DESIGN ANSWER
+Run: 2026-12-09-vision
+Ref: design.md#d12-grc-references-in-consumer-tools, design.md#3-assumptions (A19, A20), design.md#45-boc-adonis, design.md#8-open-questions (Q14)
+Approval needed: no
+F1: yes. Per GRC type, one read-only String field with the Archer ids (as Markdown links) plus named aggregates (D12, Delta 2a). Per-record details stay in Archer.
+F2: primary is a configured Adonis capability class in a consumer pool (A20). Fallback is a reference attribute on the process (D12). Mastership of process-realizes-capability stays with Adonis. New Q14 blocks W2.
+```

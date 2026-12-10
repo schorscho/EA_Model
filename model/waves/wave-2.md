@@ -42,11 +42,23 @@ Whether an iPaaS carries it is open (Q11).
 - Expand: run the new flows in parallel, read-only.
 - Migrate: match Adonis IT System pool objects to LeanIX application ids. Unmatched pool
   objects are frozen, not deleted. Then switch the LeanIX process contexts to read-only.
-- Contract: retire manual maintenance of process contexts in LeanIX.
-- Fallback: the Adonis pool stays as is; LeanIX process contexts stay manual.
+- Migrate (ServiceNow CMDB side): whether ServiceNow already holds business process
+  records is unknown (A2, Q3). If it does, match them to Adonis process ids by name and
+  owner before `adonis-to-servicenow-cmdb-processes` writes, store the Adonis id,
+  freeze unmatched records instead of deleting them, and then make the fed fields
+  read-only. If none exist, the flow creates the records and nothing is matched.
+- Contract: retire manual maintenance of process contexts in LeanIX and of process
+  records in ServiceNow CMDB, if any.
+- Fallback: the Adonis pool stays as is; LeanIX process contexts stay manual. If a flow
+  is switched off after the migrate step, re-open write rights on the fed fields in the
+  consumer (LeanIX process contexts, ServiceNow process records, Adonis IT System pool)
+  and resume manual maintenance there until the flow is back.
 
 ## Disruption assessment
 
 **Medium.** Process publishing in Adonis is not touched. The risk is in matching the
-IT System pool; it is contained by freezing unmatched objects. Depends on A5, A12, A13.
+IT System pool; it is contained by freezing unmatched objects. Depends on A5, A12, A13,
+and on the Adonis concept for business capabilities, which
+[process-realizes-capability](../relationships/process-realizes-capability.md) needs
+(open, design question pending, review-1 F2).
 Respect freeze periods (Q13).

@@ -26,5 +26,5 @@ planned (run 2)). See the relationship table in [matrix.md](../mastership/matrix
 
 | Tool | Native concept | Notes |
 |---|---|---|
-| adonis (master) | Reference from the process to the capability consumer copy | The Adonis capability representation is open (see business-capability); unverified, see A5, A13. |
+| adonis (master) | Reference from the process to the capability consumer copy | **Open** (design question on D4/D5/4.5 pending, review-1 F2): no Adonis concept for the capability is set yet (see [business-capability](../objects/business-capability.md)), so it is not yet shown that Adonis can hold this link. Process side unverified, see A5, A13. |
 | leanix | Relation between Business Context (subtype Process) and Business Capability fact sheets | 4.1; unverified, see A12. |

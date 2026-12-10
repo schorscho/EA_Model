@@ -53,6 +53,8 @@ depends_on: [wave-1, wave-2]
 
 ## Cut-over and fallback
 
+**Archer side (asset inventory).**
+
 - Expand: add the global id to the existing Archer records first; then run the new
   feeds in parallel. No Archer record is recreated, so assessment history is kept.
 - Migrate: switch the Archer asset feeds to the new flows. Criticality is written to
@@ -60,10 +62,47 @@ depends_on: [wave-1, wave-2]
 - Contract: retire the old Archer asset feeds at the end of the wave.
 - Fallback: keep the old Archer asset feeds running until the end of the wave.
 
+**LeanIX side (GRC references, E1, E2).**
+
+- Expand: create the read-only GRC reference fields on the Application, Business Context,
+  Provider and Deployment fact sheets (D12; field type open, see [risk](../objects/risk.md),
+  review-1 F1) and the read-only E1/E2 fields. Unverified, see A18, A19.
+- Migrate: `archer-to-leanix-criticality` fills them; E1/E2 only after the BIA owner's
+  confirmation (above).
+
+**Adonis side (Risk and Control Pools, D10).**
+
+- Expand: create the read-only relation between Control Pool and Risk Pool objects
+  (D12, unverified, see A19) and a field for the Archer global id on pool objects. Run
+  `archer-to-adonis-grc` in parallel, read-only, without changing existing pool objects.
+- Migrate, step 1: match existing Risk and Control Pool objects to Archer risks and
+  controls by name and owner and store the Archer id on them. Pool objects without an
+  Archer match are frozen, not deleted. Control placements in process diagrams are kept
+  as they are, including placements of frozen controls; the control owner decides in
+  Archer whether a frozen control becomes an Archer control (then it is matched) or its
+  placement is removed by the process owner.
+- Migrate, step 2: only when `archer-to-adonis-grc` is live and its reconciliation is
+  clean (every placed control keyed or frozen) does `adonis-to-archer-processes` start
+  sending `control-embedded-in-process` by Archer control id. Placements of frozen
+  controls are not sent.
+- Migrate, step 3: make the pools read-only in Adonis (no creation, D2, D10).
+- Contract: retire risk and control maintenance in Adonis.
+- Fallback: if `archer-to-adonis-grc` is switched off, the pools stay as they are; if
+  this happens after step 3, re-open write rights on the pools and resume maintenance in
+  Adonis until the flow is back. `adonis-to-archer-processes` keeps sending placements of
+  controls that are already keyed.
+
+**All consumers.** If any flow of this wave is switched off after its migrate step,
+re-open write rights on the fed fields in the consumer and resume manual maintenance
+there until the flow is back.
+
 ## Disruption assessment
 
 **Medium to high.** Archer assessments reference assets, so re-keying must keep their
 history. Contained by keying existing records instead of recreating them, and by the
 BIA owner's confirmation before criticality goes live. Whether the "critical or
 important function" flag and the DORA register are needed depends on Q4 (A16); contract
-data location depends on Q12. Depends on A4, A14. Respect freeze periods (Q13).
+data location depends on Q12. The Adonis pool switch is contained by matching before
+read-only, freezing unmatched objects and keeping existing placements. Depends on A4,
+A14, A18 (Deployment fact sheets for application-service references), A19 (LeanIX
+reference fields, Adonis control-risk relation). Respect freeze periods (Q13).

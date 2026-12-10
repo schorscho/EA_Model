@@ -44,7 +44,7 @@ service, infrastructure CIs, technology products) is mastered in ServiceNow CMDB
 | Name | text | leanix | |
 | Lifecycle status | enum (plan, phase-in, active, phase-out, end of life) | leanix | Consumers mirror it. Retirement sets the status; deletes are never propagated (D7). |
 | Owner and user organisational units | relationship | leanix | See [application-owned-by-org-unit](../relationships/application-owned-by-org-unit.md). |
-| ServiceNow external id | id | servicenow-cmdb | Back-reference written by the connector at matching time (D3). |
+| ServiceNow external id | id | servicenow-cmdb | Key cross-reference, not an attribute exception (D3, D6 lists only E1-E3). Written back to LeanIX by the connector of `leanix-to-servicenow-cmdb-applications` (planned (run 2)) at match time, i.e. the sys_id of the consumer record it created or matched (D3; unverified, see A9). |
 | <a id="e1"></a>Business criticality | enum | archer | **Exception E1** (D6). BIA/ISMS result. Read-only in LeanIX, relayed to ServiceNow (D7). |
 | Protection need (confidentiality, integrity, availability) | enum ×3 | archer | **Exception E1** (D6). As above. |
 | Supports critical or important function | boolean | archer | **Exception E1** (D6). Needed only if a regulation such as DORA applies (A16, Q4). |

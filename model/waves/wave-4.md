@@ -44,7 +44,10 @@ Clarity keeps its own HR/IAM and ERP feeds for people, organisational units and 
   make them read-only in LeanIX.
 - Contract: retire manual initiative maintenance in LeanIX.
 - Fallback: switch the flows off; LeanIX initiatives stay manual, and Clarity is
-  unchanged except for the added references.
+  unchanged except for the added references. If this happens after the migrate step,
+  re-open write rights on the fed fields in the consumer (LeanIX initiatives, Clarity
+  references, Archer initiative records) and resume manual maintenance there until the
+  flows are back.
 
 ## Disruption assessment
 
