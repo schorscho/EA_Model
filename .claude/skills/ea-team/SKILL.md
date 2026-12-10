@@ -97,6 +97,14 @@ You are the post office. For every message to deliver:
    to another agent by going back to step 1, to you by acting on it (sections 3 to 6).
 4. Run one agent at a time. Never start two agents that write the same files at once.
 
+### Diagrams step (both modes)
+
+Whenever the Modeler sends `REVIEW REQUEST` or `FIXES READY`, run
+`python3 tools/generate_diagrams.py` before the Reviewer starts (in relay mode, before
+you deliver the message). If it fails, send the error to the Modeler as a
+`PROTOCOL ERROR` with `Expected: model files the diagram generator can read` and the
+failing file. Commit `diagrams/` together with the model files.
+
 When the run has to wait for Georg (approval, domain question, escalation), end
 your turn after asking. When Georg answers, possibly in a new session, read
 `.team/status.md` and `.team/messages.md` and carry on from there.
@@ -153,16 +161,19 @@ see phase changes. Step in only if:
 ## 7. Finish
 
 1. Update `.team/status.md` (`Phase: done`).
-2. Commit everything on `ea-run/<run-id>` with a message summarizing the run.
-3. Push the run branch and open a pull request to `main`. In the body: the task, the design
+2. Run `python3 tools/generate_diagrams.py`, then `python3 tools/generate_diagrams.py --check`
+   (must print "up to date"). In the PR body, link `diagrams/README.md` on the run branch
+   so Georg can see the pictures.
+3. Commit everything on `ea-run/<run-id>` with a message summarizing the run.
+4. Push the run branch and open a pull request to `main`. In the body: the task, the design
    summary, files changed, review cycles used, minor findings left open, and
    domain questions answered.
-4. In team mode, ask the teammates to shut down.
-5. Tell Georg the PR is ready for review, with the link.
+5. In team mode, ask the teammates to shut down.
+6. Tell Georg the PR is ready for review, with the link.
 
 ## Rules
 
 - Only you commit, push and talk to humans.
-- Never edit `.team/design.md`, `model/**` or reviews yourself, even to fix a typo:
-  message the owner.
+- Never edit `.team/design.md`, `model/**`, `diagrams/**` or reviews yourself, even to
+  fix a typo: message the owner (for `diagrams/`, rerun the generator).
 - One run, one branch, one pull request.

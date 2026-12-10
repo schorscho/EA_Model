@@ -39,6 +39,10 @@ Architect writes design.md ──PLAN READY──► Lead ──► Georg approv
                                    Lead commits, opens PR ──► Georg merges
 ```
 
+After each Modeler step the Lead regenerates the **diagrams** in
+[`diagrams/`](diagrams/README.md) from the model files (object model, mastership map,
+integration map, wave roadmap). GitHub shows them as pictures.
+
 Details: [`docs/protocol.md`](docs/protocol.md), [`docs/ownership.md`](docs/ownership.md),
 [`docs/model-conventions.md`](docs/model-conventions.md).
 
@@ -69,4 +73,6 @@ on in `.claude/settings.json`, they run side by side and message each other
 
 ## Status
 
-Team setup only. No model content yet: the first run is the target vision.
+Run 2026-12-09-vision part 1 is merged: target design, 11 core objects, 11 relationships,
+the mastership matrix and six waves. Part 2 (remaining objects, relationships and the
+integration files) is still to run. See [`diagrams/`](diagrams/README.md) for the picture.

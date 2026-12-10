@@ -61,6 +61,19 @@ which integrations change (by id), cut-over and fallback, disruption assessment.
 
 `leanix`, `servicenow`, `servicenow-cmdb`, `archer`, `adonis`, `clarity`.
 
+## What the diagram generator reads
+
+`tools/generate_diagrams.py` draws `diagrams/` from these files, so keep their shape:
+
+- Front matter of every object, relationship, integration and wave file (fields above).
+- In `model/mastership/matrix.md`: the tables under the headings starting with
+  `1. Object types` and `3. Relationship types`, with the tool columns in the order of
+  the tool ids below. A row whose first cell says `planned` and has no file yet is drawn dashed.
+- In each wave file: the table under the `Integrations` heading, rows
+  `| introduced | \`<integration-id>\` ... |`. Until a flow has a file in
+  `model/integrations/`, its source and target are read from its id
+  (`<source>-to-<target>-<topic>`), so name flows that way.
+
 ## Rules the Reviewer enforces
 
 1. Every object and relationship has exactly one `master`.

@@ -58,6 +58,11 @@ of category `design-gap`; the Modeler takes them up.
 6. **Disruption**: no wave removes a running flow before its replacement; cut-over
    and fallback are described.
 7. **Traceability**: every file's `design_ref` exists; unverified assumptions are cited.
+8. **Diagrams**: look at `diagrams/` (the Lead regenerated it from the files under
+   review). Anything that looks wrong there (a box in the wrong master's colour, a
+   missing arrow, an orphan object, a wave in the wrong order) is a finding against the
+   model file it comes from. If `diagrams/` clearly does not match the model files,
+   raise a `conventions` finding so the Lead regenerates. Never ask for a hand edit.
 
 # review-N.md template
 

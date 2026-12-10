@@ -117,7 +117,25 @@ chooses one of:
 - **Redesign**: back to the Architect with notes (`PLAN REJECTED`).
 - **Abandon**: close the run without merging.
 
+## Diagrams
+
+`diagrams/` holds Mermaid pictures of the model (object model, mastership map,
+integration map, wave roadmap). They are a **step, not a role**: the script
+`tools/generate_diagrams.py` derives them from `model/`, so they can never say
+something the model files don't.
+
+- **Who runs it:** the Lead, because only the Lead has a shell (the Modeler and
+  Reviewer only read and write files). The Lead runs `python3 tools/generate_diagrams.py`
+  each time the Modeler sends `REVIEW REQUEST` or `FIXES READY`, before delivering it,
+  and runs `python3 tools/generate_diagrams.py --check` before every commit.
+- **Reviewer:** reads `diagrams/` as a visual cross-check of the model. Anything that
+  looks wrong is a finding against the **model file** it comes from, never against
+  `diagrams/`. A diagram whose content clearly predates the model files is a
+  `conventions` finding, so the Lead regenerates.
+- **Nobody edits `diagrams/` by hand.** A GitHub check (`.github/workflows/diagrams.yml`)
+  fails a pull request whose diagrams don't match the model.
+
 ## End of a run
 
 A run ends with `VERDICT: APPROVED` or a human decision on an escalation. The Lead
-then commits, opens a pull request and shuts the team down. Georg reviews and merges.
+then regenerates the diagrams, commits, opens a pull request and shuts the team down. Georg reviews and merges.
