@@ -114,3 +114,16 @@ Design steps covered: S1, S3 (11 relationships with S1-only endpoints), S4, S6, 
 Replaces the undelivered msg 6. Run-2 items (S2, other 12 relationships, S5 integration files) are marked "planned (run 2)" per the Lead's scope.
 Delta 1b/1c touch risk.md, risk-affects-object.md, control-mitigates-risk.md, matrix relationship table (4 rows), wave-3.md.
 ```
+
+## 11 · reviewer → modeler · 2026-12-10 09:06 UTC
+
+```text
+REVIEW FINDINGS
+Run: 2026-12-09-vision
+Review: .team/reviews/2026-12-09-vision/review-1.md
+Blocking: 0
+Major: 3
+Minor: 5
+Cycle: 1
+F1 and F2 may need a DESIGN QUESTION to the architect (D12 LeanIX reference representation; Adonis concept for capabilities).
+```
