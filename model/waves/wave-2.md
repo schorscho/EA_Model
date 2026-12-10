@@ -39,7 +39,11 @@ Whether an iPaaS carries it is open (Q11).
 
 ## Cut-over and fallback
 
-- Expand: run the new flows in parallel, read-only.
+- Expand: in Adonis, configure the read-only "business capability" class in a consumer
+  pool and the relation from processes to it, or, if Q14 rules out a library change,
+  the read-only capability value list and the multi-value reference attribute on the
+  process (D12, Delta 2b; unverified, see A20). Then run the new flows in parallel,
+  read-only.
 - Migrate: match Adonis IT System pool objects to LeanIX application ids. Unmatched pool
   objects are frozen, not deleted. Then switch the LeanIX process contexts to read-only.
 - Migrate (ServiceNow CMDB side): whether ServiceNow already holds business process
@@ -58,7 +62,7 @@ Whether an iPaaS carries it is open (Q11).
 
 **Medium.** Process publishing in Adonis is not touched. The risk is in matching the
 IT System pool; it is contained by freezing unmatched objects. Depends on A5, A12, A13,
-and on the Adonis concept for business capabilities, which
-[process-realizes-capability](../relationships/process-realizes-capability.md) needs
-(open, design question pending, review-1 F2).
-Respect freeze periods (Q13).
+and A20 (configured Adonis capability class, or the attribute fallback, which
+[process-realizes-capability](../relationships/process-realizes-capability.md) needs;
+D12, Delta 2b). Q14 blocks this wave: the Adonis owner must confirm the class or the
+fallback before W2 starts. Respect freeze periods (Q13).

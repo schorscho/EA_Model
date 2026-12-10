@@ -149,3 +149,15 @@ Approval needed: no
 F1: yes. Per GRC type, one read-only String field with the Archer ids (as Markdown links) plus named aggregates (D12, Delta 2a). Per-record details stay in Archer.
 F2: primary is a configured Adonis capability class in a consumer pool (A20). Fallback is a reference attribute on the process (D12). Mastership of process-realizes-capability stays with Adonis. New Q14 blocks W2.
 ```
+
+## 14 · modeler → reviewer · 2026-12-10 09:15 UTC
+
+```text
+FIXES READY
+Run: 2026-12-09-vision
+Review: .team/reviews/2026-12-09-vision/review-1.md
+Files: model/objects/{risk,business-capability,application}.md, model/relationships/{risk-affects-object,process-realizes-capability}.md, model/waves/wave-1.md to wave-4.md
+F1, F2 fixed per DESIGN ANSWER msg 13 (D12 Delta 2a/2b, A19, A20, Q14): LeanIX = one String id field plus named aggregates per fact sheet; Adonis = configured capability class, with attribute fallback.
+F3 (wave-3 Adonis cut-over and fallback), F4 (fallbacks re-open write rights), F5 (A18 in wave-1, A19 in wave-3, wave-3 expand), F6 (sys_id write-back flow named), F7 (risk lifecycle wording), F8 (wave-2 ServiceNow CMDB side) fixed.
+No open cells left; matrix unchanged (no mastership or consumer change).
+```

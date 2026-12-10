@@ -25,7 +25,7 @@ ArchiMate capability. EA owns the capability map (D4).
 | Consumer | Field that holds the global id |
 |---|---|
 | servicenow-cmdb | to be confirmed, Q10 (set by the LeanIX connector, A9) |
-| adonis | to be confirmed, Q3 |
+| adonis | external key attribute on the capability class (primary) or the id column of the value list (fallback); name to be confirmed, Q14 (A20) |
 | clarity | to be confirmed, Q3 |
 | archer | to be confirmed, Q3 |
 
@@ -49,7 +49,7 @@ capability keeps its id and gets a retired status.
 |---|---|---|
 | leanix (master) | Business Capability fact sheet | Meta model v4 (4.1); unverified, see A1, A12. |
 | servicenow-cmdb | CSDM business capability, table `cmdb_ci_business_capability` | Design and Planning domain, up to six levels (4.3). Consumer copy from the LeanIX connector (4.2); unverified, see A2, A9. |
-| adonis | **Open** (design question on D4/D5/4.5 pending, review-1 F2): the model types listed in 4.5 have no dedicated capability model type or class, and no assumption yet covers which Adonis concept holds the consumer copy | No assumption in design section 3 covers it yet; Q3. Load-bearing for W2. |
+| adonis | **Primary:** a configured object class "business capability" in a read-only consumer pool, created and updated only by `leanix-to-adonis-applications`, with the LeanIX id as external key (D12, Delta 2b). **Fallback** (library cannot be changed): a read-only value list of LeanIX capability ids and names, fed by the same flow (D12). The standard ADONIS library has no capability class; Product Model and Cross-Domain Model are rejected (4.5, D12) | Unverified, see A20; open question Q14 (blocks W2). If neither option is possible, see Q14 (would need re-approval). |
 | clarity | To be confirmed (custom attribute or object) | Unverified, see A6, Q3. |
 | archer | To be confirmed | Unverified, see A14, Q3. |
 

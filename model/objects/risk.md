@@ -26,7 +26,7 @@ Archer (A4).
 | Consumer | Field that holds the global id |
 |---|---|
 | adonis | to be confirmed, Q3 (attribute on the risk object, A13) |
-| leanix | **Open** (design question on D12 pending, review-1 F1): a read-only field on the fact sheet of each affected object (D12) that must hold n risk ids per fact sheet; field type and name to be confirmed, Q3 (A19) |
+| leanix | One read-only **String** field per affected fact sheet holding the global ids of all linked risks as a delimited list of Markdown links to the Archer record (D12, Delta 2a). There is no per-risk record in LeanIX. Field name to be confirmed, Q3; unverified, see A19 |
 
 ## Key attributes
 
@@ -54,7 +54,7 @@ sense together with the object it is about.
 |---|---|---|
 | archer (master) | Risk register record (IT Risk Management) | 4.4; unverified, see A4. |
 | adonis | Risk object in the Risk Pool model type | 4.5; consumer pool (D10); unverified, see A5. |
-| leanix | No fact sheet (meta model v4 has no risk fact sheet type, 4.1). Read-only reference field(s) on the Application, Business Context (process), Provider (vendor) and Deployment (application service) fact sheets (D12). **Open:** how n risks per fact sheet, each with its id and the few attributes LeanIX reports need (D12, D1.6), fit LeanIX field types is pending a design question on D12 (review-1 F1) | D12 (Delta 1b). Written only by `archer-to-leanix-criticality` (planned (run 2)). Custom Risk fact sheet type rejected (D12 alt. a). Field names to be confirmed (Q3); unverified, see A12, A19. |
+| leanix | No fact sheet (meta model v4 has no risk fact sheet type, 4.1). Read-only custom fields on the Application, Business Context (process), Provider (vendor) and Deployment (application service) fact sheets (D12, Delta 2a): (1) **risk ids**: String, the Archer ids of all linked risks as a delimited list of Markdown links to Archer; (2) **highest residual rating**: Single Select, values = Archer residual rating scale; (3) **open risks**: Integer, count of linked risks not closed. All three are aggregated per fact sheet; per-risk details (name, owner, ratings per risk, status) stay in Archer and are reached through the link. Multiple Select is not used for ids (fixed value list, D12). The integration file may add at most one more named aggregate (D12) | D12 (Delta 1b). Written only by `archer-to-leanix-criticality` (planned (run 2)). Custom Risk fact sheet type rejected (D12 alt. a). Field names to be confirmed (Q3); unverified, see A12, A19. |
 
 ## Relationships
 

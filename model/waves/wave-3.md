@@ -65,8 +65,10 @@ depends_on: [wave-1, wave-2]
 **LeanIX side (GRC references, E1, E2).**
 
 - Expand: create the read-only GRC reference fields on the Application, Business Context,
-  Provider and Deployment fact sheets (D12; field type open, see [risk](../objects/risk.md),
-  review-1 F1) and the read-only E1/E2 fields. Unverified, see A18, A19.
+  Provider and Deployment fact sheets (D12, Delta 2a: per GRC type one String id field
+  plus named aggregates; for risk see [risk](../objects/risk.md); finding and
+  third-party-engagement fields planned (run 2)) and the read-only E1/E2 fields.
+  Unverified, see A18, A19.
 - Migrate: `archer-to-leanix-criticality` fills them; E1/E2 only after the BIA owner's
   confirmation (above).
 
