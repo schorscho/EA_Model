@@ -93,3 +93,24 @@ No change to mastership, object/relationship types, flow ids or waves. New assum
 ```
 
 Lead note 17:24 UTC: modeler applied Delta 1a (application-service.md, application-consumes-application-service.md, application.md), sent no message. Delta 1b/1c paused; REVIEW REQUEST (msg 6) held until Georg decides on Delta 1.
+
+## 9 · Lead → architect, modeler · 2026-12-10 08:56 UTC
+
+```text
+PLAN APPROVED
+Run: 2026-12-09-vision
+Design: .team/design.md
+Scope: Delta 1 (1b, 1c) on top of the approved part 1 scope (S1, S3 scoped to 11 relationships, S4, S6)
+Approved by: Georg, 2026-12-10
+```
+
+## 10 · modeler → reviewer · 2026-12-10 09:00 UTC
+
+```text
+REVIEW REQUEST
+Run: 2026-12-09-vision
+Files: model/objects/{application,business-capability,business-process,technology-product,application-service,organizational-unit,person,vendor,initiative,risk,control}.md, model/relationships/{application-supports-capability,process-realizes-capability,process-uses-application,application-owned-by-org-unit,application-consumes-application-service,application-uses-technology-product,technology-product-from-vendor,risk-affects-object,control-mitigates-risk,control-embedded-in-process,initiative-affects-application}.md, model/mastership/matrix.md, model/waves/wave-0.md to wave-5.md
+Design steps covered: S1, S3 (11 relationships with S1-only endpoints), S4, S6, plus Delta 1a, 1b, 1c (D3, D8, D12)
+Replaces the undelivered msg 6. Run-2 items (S2, other 12 relationships, S5 integration files) are marked "planned (run 2)" per the Lead's scope.
+Delta 1b/1c touch risk.md, risk-affects-object.md, control-mitigates-risk.md, matrix relationship table (4 rows), wave-3.md.
+```

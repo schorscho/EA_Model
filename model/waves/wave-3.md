@@ -30,8 +30,12 @@ depends_on: [wave-1, wave-2]
   application-service-depends-on-ci.
 - [risk](../objects/risk.md) and [control](../objects/control.md) (and `policy`,
   planned (run 2)) are mastered in Archer; the Adonis Risk and Control Pools become
-  consumer pools (D10). LeanIX receives risk, finding and third-party engagement
-  references.
+  consumer pools (D10). Adonis also receives the link
+  [control-mitigates-risk](../relationships/control-mitigates-risk.md) (D12, Delta 1c).
+- LeanIX receives risk, finding and third-party engagement references as read-only fields
+  on the affected fact sheets, together with the links
+  [risk-affects-object](../relationships/risk-affects-object.md) and (planned (run 2))
+  finding-raised-on-object, engagement-covers-vendor-service (D12, Delta 1b).
 - Exceptions E1 and E2 start flowing: Archer → LeanIX (E1, E2), Archer → Adonis (E2),
   and E1 onwards to ServiceNow CMDB through the relay set up in wave 1 (D7).
 
@@ -41,8 +45,8 @@ depends_on: [wave-1, wave-2]
 |---|---|---|
 | introduced | `leanix-to-archer-architecture` (planned (run 2)) | application, interface, data-object, business-capability; application-owned-by-org-unit, interface-connects-applications |
 | introduced | `adonis-to-archer-processes` (planned (run 2)) | business-process, process-role; control-embedded-in-process, process-uses-application |
-| introduced | `archer-to-leanix-criticality` (planned (run 2)) | E1, E2; risk, finding, third-party-engagement (references) |
-| introduced | `archer-to-adonis-grc` (planned (run 2)) | risk, control, policy; E2 |
+| introduced | `archer-to-leanix-criticality` (planned (run 2)) | E1, E2; risk, finding, third-party-engagement (references, D12); risk-affects-object, finding-raised-on-object, engagement-covers-vendor-service |
+| introduced | `archer-to-adonis-grc` (planned (run 2)) | risk, control, policy; control-mitigates-risk; E2 |
 | introduced | `servicenow-to-archer-operations` (planned (run 2)) | organizational-unit, person, vendor, location, business-service, technology-service, incident; incident-affects-service |
 | introduced | `servicenow-cmdb-to-archer-services` (planned (run 2)) | application-service, infrastructure-ci, technology-product; application-consumes-application-service, application-service-depends-on-ci |
 | retired | current asset feeds into Archer, and current risk/control maintenance in Adonis, if any (A8) | kept until the end of the wave, retired only after the new flows are live |

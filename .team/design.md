@@ -1,6 +1,6 @@
 # Design: EA overall information model, target vision
 Run: 2026-12-09-vision · Status: approved · Approved by: Georg, 2026-12-09
-· Delta 1 (design answer to the modeler, 2026-12-09): pending re-approval, see below
+· Delta 1 (design answer to the modeler, 2026-12-09): approved (1b, 1c) · Approved by: Georg, 2026-12-10, see below
 
 ### Changes after approval
 
@@ -465,7 +465,7 @@ This keeps one master per relationship type.
 
 ### D12 GRC references in consumer tools
 
-Delta 1b, 1c. Pending re-approval.
+Delta 1b, 1c. Approved by Georg, 2026-12-10.
 
 - **LeanIX (risk, finding, third-party engagement).** LeanIX v4 has no fact sheet type
   for them (4.1). Creating custom fact sheet types would fight the meta model and invite

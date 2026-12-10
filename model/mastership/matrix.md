@@ -5,6 +5,7 @@ design_ref:
   - "design.md#d4-object-types-and-mastership"
   - "design.md#d6-attribute-level-exceptions"
   - "design.md#d5-relationship-types-and-mastership"
+  - "design.md#d12-grc-references-in-consumer-tools"
 status: target
 ---
 
@@ -86,11 +87,11 @@ that tool's consumer copies of the endpoints.
 | [technology-product-from-vendor](../relationships/technology-product-from-vendor.md) | technology-product → vendor | n:1 | C | - | M | - | - | - | leanix ← `servicenow-cmdb-to-leanix-technology` (W1) |
 | business-service-delivered-by-application-service, planned (run 2) | business-service → application-service | n:m | - | M | - | - | - | - | none |
 | incident-affects-service, planned (run 2) | incident → business-service / application-service | n:m | - | M | - | C | - | - | archer ← `servicenow-to-archer-operations` (W3) |
-| [risk-affects-object](../relationships/risk-affects-object.md) | risk → application / business-process / vendor / application-service | n:m | - | - | - | M | - | - | none (design question open) |
-| [control-mitigates-risk](../relationships/control-mitigates-risk.md) | control → risk | n:m | - | - | - | M | - | - | none (design question open) |
+| [risk-affects-object](../relationships/risk-affects-object.md) | risk → application / business-process / vendor / application-service | n:m | C | - | - | M | - | - | leanix ← `archer-to-leanix-criticality` (W3; placement of the risk reference, D12) |
+| [control-mitigates-risk](../relationships/control-mitigates-risk.md) | control → risk | n:m | - | - | - | M | C | - | adonis ← `archer-to-adonis-grc` (W3; D12) |
 | [control-embedded-in-process](../relationships/control-embedded-in-process.md) | control → business-process | n:m | - | - | - | C | M | - | archer ← `adonis-to-archer-processes` (W3) |
-| finding-raised-on-object, planned (run 2) | finding → control / application / business-process / vendor | n:m | - | - | - | M | - | - | none |
-| engagement-covers-vendor-service, planned (run 2) | third-party-engagement → vendor / business-service / application | n:m | - | - | - | M | - | - | none |
+| finding-raised-on-object, planned (run 2) | finding → control / application / business-process / vendor | n:m | C | - | - | M | - | - | leanix ← `archer-to-leanix-criticality` (W3; placement of the finding reference, D12) |
+| engagement-covers-vendor-service, planned (run 2) | third-party-engagement → vendor / business-service / application | n:m | C | - | - | M | - | - | leanix ← `archer-to-leanix-criticality` (W3; placement of the engagement reference, D12) |
 | [initiative-affects-application](../relationships/initiative-affects-application.md) | initiative → application | n:m (add / change / retire) | M | - | - | - | - | C | clarity ← `leanix-to-clarity-architecture` (W4) |
 | initiative-contributes-to-objective, planned (run 2) | initiative → strategic-objective | n:m | C | - | - | - | - | M | leanix ← `clarity-to-leanix-initiatives` (W4) |
 | initiative-in-portfolio, planned (run 2) | initiative → portfolio (and demand → initiative) | n:1 | C | - | - | - | - | M | leanix ← `clarity-to-leanix-initiatives` (W4) |
