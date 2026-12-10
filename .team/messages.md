@@ -161,3 +161,16 @@ F1, F2 fixed per DESIGN ANSWER msg 13 (D12 Delta 2a/2b, A19, A20, Q14): LeanIX =
 F3 (wave-3 Adonis cut-over and fallback), F4 (fallbacks re-open write rights), F5 (A18 in wave-1, A19 in wave-3, wave-3 expand), F6 (sys_id write-back flow named), F7 (risk lifecycle wording), F8 (wave-2 ServiceNow CMDB side) fixed.
 No open cells left; matrix unchanged (no mastership or consumer change).
 ```
+
+## 15 · reviewer → Lead · 2026-12-10 09:18 UTC
+
+```text
+VERDICT: APPROVED
+Run: 2026-12-09-vision
+Review: .team/reviews/2026-12-09-vision/review-2.md
+Cycle: 2
+All review-1 findings (F1-F8) fixed; Delta 2a/2b applied as written; matrix consistent.
+One new minor finding (F9, wave-2 flow ordering) can be deferred to run 2.
+```
+
+Lead note: part 1 done. Deferred to run 2: S2 objects, 12 remaining relationships, S5 integration files, minor F9, D12 wording tidy-up ("id plus a few attributes", superseded by Delta 2a).
